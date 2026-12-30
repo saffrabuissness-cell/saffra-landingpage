@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saffra — High-Converting Landing Pages in 24 Hours</title>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'],
+            arabic: ['"Cairo"', 'sans-serif'],
+          },
+          colors: {
+            charcoal: '#0B0D0E',
+            surface: '#131619',
+            borderdark: '#1F2428',
+            emeraldbrand: '#10B981',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0B0D0E;
+      color: #F3F4F6;
+    }
+    .glass-card {
+      background: rgba(19, 22, 25, 0.85);
+      border: 1px solid #1F2428;
+    }
+    .tab-active {
+      background-color: #10B981;
+      color: #0B0D0E;
+      font-weight: 700;
+    }
+    .tab-inactive {
+      background-color: #131619;
+      color: #9CA3AF;
+      border: 1px solid #1F2428;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-black">
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-50 border-b border-[#1F2428] bg-[#0B0D0E]/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <!-- Saffra Geometric S Logo -->
+        <div class="w-9 h-9 rounded-lg bg-[#131619] border border-[#1F2428] flex items-center justify-center p-1.5">
+          <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://w3.org">
+            <polygon points="50,8 86,28 72,36 50,24 28,36 72,62 50,74 14,54 28,46 50,58 72,46 28,20" fill="#FFFFFF"/>
+            <polygon points="33,38 50,48 67,58 50,68 33,58" fill="#10B981"/>
+            <path d="M50 8L85 28L72 36L50 23L28 36L72 62L50 75L15 55L28 47L50 60L72 47L28 21L50 8Z" fill="white"/>
+            <polygon points="34,37 66,56 52,64 20,45" fill="#10B981"/>
+          </svg>
+        </div>
+        <span class="text-xl font-extrabold tracking-tight text-white">Saffra<span class="text-emerald-400">.</span></span>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <a href="#demos" class="hidden sm:inline-block text-sm text-gray-400 hover:text-white transition">Live Demos</a>
+        <a href="#pricing" class="hidden sm:inline-block text-sm text-gray-400 hover:text-white transition">Agency Rates</a>
+        <a href="#contact" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-sm transition">
+          Start a Page
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="pt-14 pb-16 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Built for Egyptian Media Buyers & Ad Agencies
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-tight mb-5">
+        Stop Losing Paid Ad Clicks to <span class="text-emerald-400">Slow Websites & Messy DMs.</span>
+      </h1>
+
+      <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto mb-8 leading-relaxed">
+        Saffra builds sub-second, mobile-first HTML/Tailwind landing pages engineered to convert Meta & TikTok traffic—with built-in <strong class="text-gray-200">WhatsApp & InstaPay checkout flows</strong> delivered in <strong class="text-gray-200">24 hours</strong>.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="#demos" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-sm sm:text-base transition shadow-lg shadow-emerald-500/10">
+          Test Live Interactive Demos ↓
+        </a>
+        <a href="#pricing" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#131619] hover:bg-[#1A1E22] border border-[#1F2428] text-white font-semibold text-sm sm:text-base transition">
+          View White-Label Rates
+        </a>
+      </div>
+
+      <!-- Trust Metrics -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-xl mx-auto mt-12 pt-8 border-t border-[#1F2428]">
+        <div>
+          <div class="text-xl sm:text-2xl font-extrabold text-white">&lt; 0.8s</div>
+          <div class="text-xs text-gray-400 mt-1">Mobile Load Speed</div>
+        </div>
+        <div>
+          <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">24 Hrs</div>
+          <div class="text-xs text-gray-400 mt-1">Turnaround Time</div>
+        </div>
+        <div>
+          <div class="text-xl sm:text-2xl font-extrabold text-white">100%</div>
+          <div class="text-xs text-gray-400 mt-1">White-Label Ready</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Live Demo Sandbox -->
+  <section id="demos" class="py-14 px-4 sm:px-6 border-t border-[#1F2428] bg-[#0E1113]">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">Interactive Funnel Previews</h2>
+        <p class="text-sm text-gray-400">Click around below—this is the exact speed and checkout experience your clients get.</p>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="flex justify-center gap-2 sm:gap-3 mb-8">
+        <button id="btn-tab-ecom" onclick="switchTab('ecom')" class="tab-active px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+          1. E-Commerce Product Funnel
+        </button>
+        <button id="btn-tab-lead" onclick="switchTab('lead')" class="tab-inactive px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+          2. Course / Clinic InstaPay Funnel
+        </button>
+      </div>
+
+      <!-- DEMO 1: E-Commerce COD + InstaPay Funnel -->
+      <div id="demo-ecom" class="max-w-md mx-auto rounded-2xl border border-[#282E34] bg-[#131619] overflow-hidden shadow-2xl">
+        <!-- Mock Browser Header -->
+        <div class="px-4 py-2.5 bg-[#0B0D0E] border-b border-[#1F2428] flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500/70"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/70"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/70"></span>
+          </div>
+          <span class="text-[11px] text-gray-500 font-mono">store-drop.vercel.app</span>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold">LIVE DEMO</span>
+        </div>
+
+        <!-- Promo Banner -->
+        <div class="bg-emerald-500 text-black text-center text-xs font-bold py-1.5 px-2 font-arabic">
+          🔥 عرض لفترة محدودة — شحن مجاني عند طلب قطعتين أو أكثر
+        </div>
+
+        <div class="p-5">
+          <!-- Product Card -->
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-20 h-20 rounded-xl bg-gradient-to-br from-emerald-500/20 to-gray-800 border border-[#282E34] flex items-center justify-center shrink-0">
+              <span class="text-2xl">🧥</span>
+            </div>
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">Heavyweight Drop</span>
+              <h3 class="text-lg font-extrabold text-white leading-snug">Oversized Essential Hoodie</h3>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="text-lg font-extrabold text-emerald-400">850 EGP</span>
+                <span class="text-xs text-gray-500 line-through">1,150 EGP</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Size Selector -->
+          <div class="mb-4">
+            <label class="block text-xs font-semibold text-gray-400 mb-1.5">Select Size:</label>
+            <div class="grid grid-cols-4 gap-2" id="size-group">
+              <button type="button" onclick="selectSize(this, 'S')" class="size-btn py-2 rounded-lg border border-[#282E34] text-xs font-bold text-gray-300 hover:border-emerald-500">S</button>
+              <button type="button" onclick="selectSize(this, 'M')" class="size-btn py-2 rounded-lg border border-emerald-500 bg-emerald-500/15 text-xs font-bold text-emerald-400">M</button>
+              <button type="button" onclick="selectSize(this, 'L')" class="size-btn py-2 rounded-lg border border-[#282E34] text-xs font-bold text-gray-300 hover:border-emerald-500">L</button>
+              <button type="button" onclick="selectSize(this, 'XL')" class="size-btn py-2 rounded-lg border border-[#282E34] text-xs font-bold text-gray-300 hover:border-emerald-500">XL</button>
+            </div>
+          </div>
+
+          <!-- Governorate & Quantity -->
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div>
+              <label class="block text-xs font-semibold text-gray-400 mb-1.5">Quantity:</label>
+              <div class="flex items-center justify-between bg-[#0B0D0E] border border-[#282E34] rounded-lg px-3 py-1.5">
+                <button type="button" onclick="updateQty(-1)" class="text-gray-400 hover:text-white font-bold px-1">-</button>
+                <span id="ecom-qty" class="text-sm font-bold text-white">1</span>
