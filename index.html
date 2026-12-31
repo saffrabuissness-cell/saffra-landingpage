@@ -494,7 +494,7 @@
     <div class="grid lg:grid-cols-2 gap-10 lg:gap-16">
       <div>
         <h2 class="display">Send the campaign link. We&rsquo;ll take the next 24 hours.</h2>
-        <p class="mt-5 text-lg text-[#B4BDB9] leading-relaxed">Reply to us on Messenger or Instagram DM with the ad or page you&rsquo;re running now. Fill this in and we&rsquo;ll write the message for you.</p>
+        <p class="mt-5 text-lg text-[#B4BDB9] leading-relaxed">Message us on Messenger with the ad or page you&rsquo;re running now. Fill this in and we&rsquo;ll write the message for you.</p>
       </div>
       <form id="brief" class="grid gap-4" novalidate>
         <div><label for="link" class="block font-semibold mb-2">Campaign or page link</label><input id="link" class="field" type="url" inputmode="url" autocomplete="url" placeholder="https://"></div>
@@ -502,7 +502,7 @@
         <div class="rounded-xl bg-[#090B0C] border border-line p-4"><p class="text-sm text-mute mb-1.5">Your message</p><p id="msg" class="leading-relaxed" style="overflow-wrap:anywhere"></p></div>
         <div class="grid sm:grid-cols-2 gap-3">
           <a id="goMsgr" class="btn btn-em" target="_blank" rel="noopener">Copy &amp; open Messenger</a>
-          <a id="goIg" class="btn btn-line" target="_blank" rel="noopener">Copy &amp; open Instagram</a>
+          <a id="goFb" class="btn btn-line" target="_blank" rel="noopener">Visit our Facebook page</a>
         </div>
         <p class="text-sm text-mute">Your message is copied first. Paste it into our chat and hit send.</p>
       </form>
@@ -523,14 +523,8 @@
 
 <script>
 {
-  /* ── Edit me ────────────────────────────────────────────────
-     Add your usernames so the buttons open a chat with Saffra.
-     Left empty, they open the visitor's own inbox, where your
-     outreach message is waiting.                              */
-  const CONTACT = {
-    messenger: '',   // Facebook page username, e.g. 'yourpage'
-    instagram: ''    // Instagram username, without @
-  };
+  /* Saffra's Facebook page ID: Messenger and page links use it */
+  const FB_PAGE = '61598198013554';
 
   const $ = id => document.getElementById(id);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -782,11 +776,11 @@
   };
   const drawMsg = () => $('msg').textContent = message();
   $('link').oninput = $('pack').onchange = drawMsg; drawMsg();
-  $('brief').onsubmit = async e => { e.preventDefault(); toast(await copy(message()) ? 'Message copied. Now open Messenger or Instagram.' : 'Copy was blocked. Select the message text instead.'); };
+  $('brief').onsubmit = async e => { e.preventDefault(); toast(await copy(message()) ? 'Message copied. Now open Messenger.' : 'Copy was blocked. Select the message text instead.'); };
   $('tiersOut').addEventListener('click', e => { const a = e.target.closest('[data-pack]'); if (a) { $('pack').value = a.dataset.pack; drawMsg(); } });
-  $('goMsgr').href = CONTACT.messenger ? 'https://m.me/' + CONTACT.messenger : 'https://www.messenger.com/';
-  $('goIg').href = CONTACT.instagram ? 'https://ig.me/m/' + CONTACT.instagram : 'https://www.instagram.com/direct/inbox/';
-  for (const id of ['goMsgr', 'goIg']) $(id).onclick = () => { copy(message()).then(ok => toast(ok ? 'Message copied. Paste it into our chat.' : 'Copy was blocked. Select the message text instead.')); };
+  $('goMsgr').href = 'https://m.me/' + FB_PAGE;
+  $('goFb').href = 'https://www.facebook.com/profile.php?id=' + FB_PAGE;
+  $('goMsgr').onclick = () => { copy(message()).then(ok => toast(ok ? 'Message copied. Paste it into our chat.' : 'Copy was blocked. Select the message text instead.')); };
   $('year').textContent = new Date().getFullYear();
 
   /* ── Scroll choreography ── */
