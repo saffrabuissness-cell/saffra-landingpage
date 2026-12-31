@@ -1,190 +1,802 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Saffra — High-Converting Landing Pages in 24 Hours</title>
-  <script src="https://tailwindcss.com"></script>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'],
-            arabic: ['"Cairo"', 'sans-serif'],
-          },
-          colors: {
-            charcoal: '#0B0D0E',
-            surface: '#131619',
-            borderdark: '#1F2428',
-            emeraldbrand: '#10B981',
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body {
-      background-color: #0B0D0E;
-      color: #F3F4F6;
-    }
-    .glass-card {
-      background: rgba(19, 22, 25, 0.85);
-      border: 1px solid #1F2428;
-    }
-    .tab-active {
-      background-color: #10B981;
-      color: #0B0D0E;
-      font-weight: 700;
-    }
-    .tab-inactive {
-      background-color: #131619;
-      color: #9CA3AF;
-      border: 1px solid #1F2428;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saffra Studio: conversion engineering for paid ads</title>
+<meta name="description" content="Saffra builds sub-second, custom-coded landing pages for Meta and TikTok ad traffic, with native Egyptian checkout: COD, InstaPay, Telda and WhatsApp. Shipped in 24 hours, white-label.">
+<meta property="og:title" content="Turn paid ad clicks into instant cash, not lost DMs">
+<meta property="og:description" content="Custom landing pages for Meta and TikTok ads with InstaPay, Telda, COD and WhatsApp checkout. Shipped in 24 hours.">
+<meta name="theme-color" content="#060708">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23060708'/%3E%3Cg transform='translate(16 16) scale(.68)'%3E%3Cpath fill='%23fff' d='M92 8H34L8 34v24h20V42l14-14h36zM8 92h58l26-26V42H72v16L58 72H22z'/%3E%3Cpath fill='%2310B981' d='M36 38h20l8 24H44z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        ar: ['Cairo', 'Tahoma', 'sans-serif']
+      },
+      colors: { obsidian: '#060708', surface: '#0D1012', em: '#10B981', mint: '#6EE7B7', mute: '#9BA5A1', line: 'rgba(255,255,255,.08)' }
+    } }
+  }
+</script>
+<style>
+  :root { --em: #10B981; --glow: rgba(16,185,129,.18); --line: rgba(255,255,255,.08); --ease: cubic-bezier(.16,1,.3,1); --mx: 50vw; --my: 20vh; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; background: #060708; color-scheme: dark; }
+  body { margin: 0; color: #F4F6F5; font-family: "Plus Jakarta Sans", system-ui, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--em); color: #03110C; }
+  :focus-visible { outline: 2px solid #6EE7B7; outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  button, a, select, input { touch-action: manipulation; }
+
+  /* Canvas: architectural grid + page-wide cursor light */
+  .grid-bg, .beam { position: fixed; inset: 0; pointer-events: none; }
+  .grid-bg { z-index: -2; background: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px) 0 0/72px 72px; }
+  .beam { z-index: -1; inset: auto; left: 0; top: 0; width: 900px; height: 900px; margin: -450px 0 0 -450px; background: radial-gradient(closest-side, rgba(16,185,129,.13), rgba(255,255,255,.02) 55%, transparent); transform: translate3d(var(--mx), var(--my), 0); }
+
+  h1, h2, h3 { text-wrap: balance; }
+  .display { font-weight: 800; letter-spacing: -.03em; line-height: 1.02; }
+  h1.display { font-size: clamp(2.65rem, 5.7vw, 5.1rem); }
+  h2.display { font-size: clamp(2.05rem, 4.3vw, 3.6rem); line-height: 1.06; }
+  .ar { font-family: Cairo, Tahoma, sans-serif; letter-spacing: 0; }
+  .num { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+  .glass { background: rgba(13,16,18,.82); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid var(--line); }
+
+  /* Card spotlight */
+  .spot { position: relative; background: #0D1012; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; isolation: isolate; transition: border-color .4s; }
+  .spot::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s; background: radial-gradient(420px circle at var(--cx, 50%) var(--cy, 0%), rgba(16,185,129,.17), rgba(255,255,255,.035) 45%, transparent 70%); }
+  @media (hover: hover) { .spot:hover { border-color: rgba(255,255,255,.17); } .spot:hover::before { opacity: 1; } }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 48px; padding: 0 1.4rem; border-radius: 12px; font-weight: 700; font-size: .97rem; white-space: nowrap; transition: transform .35s var(--ease), background-color .2s, border-color .2s, box-shadow .35s; }
+  .btn:active { transform: scale(.975); }
+  .btn-em { position: relative; overflow: hidden; background: var(--em); color: #03110C; box-shadow: 0 0 0 1px rgba(110,231,183,.35) inset, 0 10px 34px var(--glow); }
+  .btn-em:hover { background: #22CB92; box-shadow: 0 0 0 1px rgba(110,231,183,.5) inset, 0 12px 44px rgba(16,185,129,.32); }
+  .btn-line { border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.03); color: #fff; }
+  .btn-line:hover { border-color: rgba(255,255,255,.34); background: rgba(255,255,255,.07); }
+  .shimmer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); transform: translateX(-110%); animation: shim 4.5s var(--ease) infinite; }
+  @keyframes shim { 0%, 45% { transform: translateX(-110%); } 85%, 100% { transform: translateX(110%); } }
+  .pulse { animation: pulse 2s ease-out infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,.6); } 80%, 100% { box-shadow: 0 0 0 9px rgba(16,185,129,0); } }
+
+  /* Reveals only hide content when JS is running */
+  .js .rv { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease) var(--d, 0s), transform .9s var(--ease) var(--d, 0s); }
+  .js .rv.in { opacity: 1; transform: none; }
+
+  /* Hero funnel */
+  .funnel { position: relative; width: 100%; max-width: 520px; margin-inline: auto; aspect-ratio: 520/600; }
+  .funnel svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .wire { fill: none; stroke: rgba(255,255,255,.1); stroke-width: 1; }
+  .shot { fill: none; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 7 200; stroke-dashoffset: 8; animation: shot var(--t) linear var(--w) infinite; }
+  @keyframes shot { to { stroke-dashoffset: -101; } }
+  .core { position: absolute; left: 50%; top: 45%; width: 25%; transform: translate(-50%, -50%); z-index: 3; aspect-ratio: 1; border-radius: 26%; background: linear-gradient(160deg, #1A2024, #0A0C0D 60%); border: 1px solid rgba(255,255,255,.16); box-shadow: 0 0 90px rgba(16,185,129,.35), 0 1px 0 rgba(255,255,255,.2) inset; display: grid; place-items: center; }
+  .printer { position: absolute; left: 50%; top: 55%; width: min(290px, 66%); transform: translateX(-50%); z-index: 2; overflow: hidden; padding-bottom: 26px; }
+  .receipt { background: #F4F6F5; color: #0B0F0D; padding: 26px 18px 20px; font-size: 13px; line-height: 1.5; --z: 9px; -webkit-mask: linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--z)) no-repeat, conic-gradient(from -45deg at bottom, #000 90deg, transparent 0) 0 100%/calc(var(--z)*2) var(--z) repeat-x; mask: linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--z)) no-repeat, conic-gradient(from -45deg at bottom, #000 90deg, transparent 0) 0 100%/calc(var(--z)*2) var(--z) repeat-x; }
+  .receipt.print { animation: print 1.7s steps(14) both; }
+  @keyframes print { from { transform: translateY(-102%); } to { transform: none; } }
+
+  /* Benchmark */
+  .track { position: relative; height: 56px; border-radius: 12px; background: rgba(255,255,255,.045); overflow: hidden; }
+  .fill { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); }
+  .fill.slow { background: repeating-linear-gradient(115deg, #3A4144 0 10px, #32383B 10px 20px); }
+  .fill.fast { background: linear-gradient(90deg, #0B7F59, var(--em)); }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; --p: 30%; }
+  input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, var(--em) var(--p), rgba(255,255,255,.14) var(--p)); }
+  input[type=range]::-moz-range-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, var(--em) var(--p), rgba(255,255,255,.14) var(--p)); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px var(--glow); }
+  input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px var(--glow); }
+
+  /* Segmented control */
+  .seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 16px; }
+  .seg i { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 11px; background: var(--em); box-shadow: 0 6px 26px var(--glow); transition: transform .55s var(--ease); }
+  .seg[data-on="b"] i { transform: translateX(100%); }
+  .seg button { position: relative; min-height: 48px; padding: 6px 12px; border-radius: 11px; font-weight: 700; font-size: .93rem; line-height: 1.2; color: #B9C2BE; transition: color .25s; }
+  .seg button[aria-selected=true] { color: #03110C; }
+
+  /* Phone */
+  .phone { position: relative; width: 100%; max-width: 360px; height: 730px; margin-inline: auto; padding: 10px; border-radius: 54px; background: linear-gradient(145deg, #3B4245, #14181A 28%, #0B0D0E 70%, #2B3134); box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 40px 90px rgba(0,0,0,.65), 0 0 110px rgba(16,185,129,.13); }
+  .screen { position: relative; height: 100%; border-radius: 44px; overflow: hidden; display: flex; flex-direction: column; background: #fff; color: #0D1311; }
+  .phone.dark .screen { background: #0B1120; color: #F3F5FA; }
+  .status { flex: none; height: 44px; padding: 0 26px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; direction: ltr; }
+  .status::before { content: ""; position: absolute; left: 50%; top: 10px; width: 92px; height: 25px; margin-left: -46px; border-radius: 20px; background: #000; }
+  .body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; overscroll-behavior: auto; }
+  .body::-webkit-scrollbar { display: none; }
+  .dock { flex: none; padding: 11px 16px 20px; border-top: 1px solid rgba(13,19,17,.1); background: #fff; }
+  .dark .dock { background: #0F172A; border-color: rgba(255,255,255,.1); }
+  .pill { min-height: 44px; border-radius: 11px; border: 1.5px solid #D9DEDB; font-weight: 700; font-size: 14px; transition: background-color .2s, border-color .2s, color .2s; }
+  .pill[aria-pressed=true] { background: #0D1311; border-color: #0D1311; color: #fff; }
+  .tier { width: 100%; display: grid; grid-template-columns: 20px 1fr auto; gap: 11px; align-items: center; text-align: start; padding: 11px 13px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,.13); background: rgba(255,255,255,.035); transition: border-color .2s, background-color .2s; }
+  .tier::before { content: ""; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #64708B; transition: border .2s; }
+  .tier[aria-pressed=true] { border-color: #F2C66D; background: rgba(242,198,109,.1); }
+  .tier[aria-pressed=true]::before { border: 6px solid #F2C66D; }
+
+  /* WhatsApp-style chat sheet */
+  .chat { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; background: #EFE8DF; color: #101B17; transform: translateY(102%); visibility: hidden; transition: transform .6s var(--ease), visibility 0s .6s; }
+  .chat.open { transform: none; visibility: visible; transition: transform .6s var(--ease); }
+  .chat header { background: #075E54; color: #fff; }
+  .bubble { border-radius: 14px; padding: 9px 12px 7px; font-size: 13px; line-height: 1.6; box-shadow: 0 1px 1px rgba(0,0,0,.13); overflow-wrap: anywhere; }
+  .bubble.me { background: #D9FDD3; border-start-end-radius: 3px; margin-inline-start: 26px; white-space: pre-line; }
+  .bubble.them { background: #fff; border-start-start-radius: 3px; margin-inline-end: 44px; opacity: 0; transform: translateY(10px); }
+  .chat.open .bubble.them { opacity: 1; transform: none; transition: opacity .5s .9s, transform .5s var(--ease) .9s; }
+
+  /* Hints and log */
+  .hint span:first-child { transition: background-color .3s, border-color .3s; }
+  .hint.done span:first-child { background: var(--em); border-color: var(--em); }
+  .hint svg { opacity: 0; } .hint.done svg { opacity: 1; }
+  .hint.done p { color: #fff; }
+  .log li { animation: logIn .5s var(--ease); }
+  @keyframes logIn { from { opacity: 0; transform: translateX(14px); } }
+
+  @media (max-width: 639px) { .dia text { font-size: 22px; } .dia text[font-size="40"] { font-size: 44px; } .dia text[font-size="16"] { font-size: 21px; } }
+
+  /* Process rail */
+  .rail { position: absolute; background: rgba(255,255,255,.12); overflow: hidden; }
+  .rail::after { content: ""; position: absolute; inset: 0; background: var(--em); transform-origin: 0 0; transition: transform 2s var(--ease) .3s; }
+  .js .rail::after { transform: scale(0, 1); }
+  .js .rail.in::after { transform: none; }
+  @media (max-width: 767px) { .js .rail::after { transform: scale(1, 0); } }
+
+  /* Accordion */
+  .acc { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .5s var(--ease), visibility 0s .5s; }
+  .acc > div { overflow: hidden; }
+  [aria-expanded=true] + .acc, .open > .acc { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .5s var(--ease); }
+  .plus { transition: transform .5s var(--ease); }
+  .open .plus { transform: rotate(45deg); }
+
+  .field { width: 100%; min-height: 50px; border-radius: 12px; border: 1px solid rgba(255,255,255,.15); background-color: #090B0C; color: #fff; padding: 0 15px; font-size: 16px; }
+  .field::placeholder { color: #7C8783; }
+  .field:focus { outline: 2px solid var(--em); outline-offset: 0; }
+  .toast { position: fixed; left: 50%; bottom: 26px; z-index: 90; width: max-content; max-width: calc(100vw - 32px); transform: translate(-50%, 90px); opacity: 0; transition: transform .55s var(--ease), opacity .3s; pointer-events: none; }
+  .toast.on { transform: translate(-50%, 0); opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+    .js .rv { opacity: 1; transform: none; }
+    .shot { display: none; }
+  }
+</style>
 </head>
-<body class="antialiased selection:bg-emerald-500 selection:text-black">
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="beam" aria-hidden="true"></div>
 
-  <!-- Sticky Navbar -->
-  <header class="sticky top-0 z-50 border-b border-[#1F2428] bg-[#0B0D0E]/90 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3">
-        <!-- Saffra Geometric S Logo -->
-        <div class="w-9 h-9 rounded-lg bg-[#131619] border border-[#1F2428] flex items-center justify-center p-1.5">
-          <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://w3.org">
-            <polygon points="50,8 86,28 72,36 50,24 28,36 72,62 50,74 14,54 28,46 50,58 72,46 28,20" fill="#FFFFFF"/>
-            <polygon points="33,38 50,48 67,58 50,68 33,58" fill="#10B981"/>
-            <path d="M50 8L85 28L72 36L50 23L28 36L72 62L50 75L15 55L28 47L50 60L72 47L28 21L50 8Z" fill="white"/>
-            <polygon points="34,37 66,56 52,64 20,45" fill="#10B981"/>
-          </svg>
-        </div>
-        <span class="text-xl font-extrabold tracking-tight text-white">Saffra<span class="text-emerald-400">.</span></span>
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 100 100">
+    <path fill="#fff" d="M92 8H34L8 34v24h20V42l14-14h36zM8 92h58l26-26V42H72v16L58 72H22z"/>
+    <path fill="#10B981" d="M36 38h20l8 24H44z"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="tick" viewBox="0 0 20 20"><path d="M4.5 10.5l3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:text-black focus:px-4 focus:py-3 focus:rounded-lg">Skip to content</a>
+
+<!-- ───────── Navbar ───────── -->
+<header class="fixed top-3 inset-x-0 z-50 px-3">
+  <nav class="glass max-w-[1180px] mx-auto rounded-2xl pl-4 pr-2 py-2" aria-label="Main">
+    <div class="flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 min-h-[44px]" aria-label="Saffra, back to top">
+        <svg class="w-7 h-7"><use href="#mark"/></svg>
+        <span class="text-[1.3rem] font-extrabold tracking-[-.03em]">Saffra<span class="text-em">.</span></span>
       </a>
-
-      <div class="flex items-center gap-3">
-        <a href="#demos" class="hidden sm:inline-block text-sm text-gray-400 hover:text-white transition">Live Demos</a>
-        <a href="#pricing" class="hidden sm:inline-block text-sm text-gray-400 hover:text-white transition">Agency Rates</a>
-        <a href="#contact" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-sm transition">
-          Start a Page
-        </a>
+      <div class="hidden md:flex items-center gap-1 whitespace-nowrap text-[.93rem] font-medium text-[#C3CBC8]">
+        <a class="px-2 lg:px-3.5 py-2.5 rounded-lg hover:text-white hover:bg-white/5 transition" href="#sandbox">Live Sandbox</a>
+        <a class="px-2 lg:px-3.5 py-2.5 rounded-lg hover:text-white hover:bg-white/5 transition" href="#engine">The Engine</a>
+        <a class="px-2 lg:px-3.5 py-2.5 rounded-lg hover:text-white hover:bg-white/5 transition" href="#process">Process</a>
+        <a class="px-2 lg:px-3.5 py-2.5 rounded-lg hover:text-white hover:bg-white/5 transition" href="#rates">Agency Rates</a>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <a href="#launch" class="btn btn-em shimmer !min-h-[44px] !px-4 !text-[.9rem]">Launch a Funnel</a>
+        <button id="menuBtn" type="button" class="md:hidden w-11 h-11 grid place-items-center rounded-xl hover:bg-white/5" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+          <svg viewBox="0 0 20 20" class="w-5 h-5" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 7h14M3 13h14"/></svg>
+        </button>
       </div>
     </div>
-  </header>
+    <div id="menu" hidden class="md:hidden grid pt-2 pb-1 mt-2 border-t border-line text-lg font-semibold">
+      <a class="py-3" href="#sandbox">Live Sandbox</a><a class="py-3" href="#engine">The Engine</a><a class="py-3" href="#process">Process</a><a class="py-3" href="#rates">Agency Rates</a>
+    </div>
+  </nav>
+</header>
 
-  <!-- Hero Section -->
-  <section class="pt-14 pb-16 px-4 sm:px-6">
-    <div class="max-w-4xl mx-auto text-center">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-6">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        Built for Egyptian Media Buyers & Ad Agencies
-      </div>
-
-      <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-tight mb-5">
-        Stop Losing Paid Ad Clicks to <span class="text-emerald-400">Slow Websites & Messy DMs.</span>
-      </h1>
-
-      <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto mb-8 leading-relaxed">
-        Saffra builds sub-second, mobile-first HTML/Tailwind landing pages engineered to convert Meta & TikTok traffic—with built-in <strong class="text-gray-200">WhatsApp & InstaPay checkout flows</strong> delivered in <strong class="text-gray-200">24 hours</strong>.
+<main id="main">
+<!-- ───────── Hero ───────── -->
+<section id="top" class="max-w-[1240px] mx-auto px-5 sm:px-8 pt-28 sm:pt-32">
+  <div class="grid lg:grid-cols-[1.18fr_.82fr] gap-x-10 gap-y-12 items-center">
+    <div class="min-w-0">
+      <p class="rv glass inline-flex items-center gap-2.5 rounded-full px-4 py-2 num text-[11px] sm:text-xs font-medium text-mint leading-snug">
+        <span class="pulse w-2 h-2 rounded-full bg-em shrink-0"></span>ACCEPTING AGENCY &amp; MEDIA BUYER PARTNERSHIPS
       </p>
-
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-        <a href="#demos" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-sm sm:text-base transition shadow-lg shadow-emerald-500/10">
-          Test Live Interactive Demos ↓
-        </a>
-        <a href="#pricing" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#131619] hover:bg-[#1A1E22] border border-[#1F2428] text-white font-semibold text-sm sm:text-base transition">
-          View White-Label Rates
-        </a>
+      <h1 class="rv display mt-6" style="--d:.07s">Turn Paid Ad Clicks Into Instant Cash&mdash;Not Lost DMs.</h1>
+      <p class="rv mt-6 text-lg sm:text-xl leading-relaxed text-[#B4BDB9] max-w-[36rem]" style="--d:.14s">Saffra is the white-label engineering partner behind high-ROAS media buyers. We build sub-second landing pages for Meta and TikTok traffic, with InstaPay, Telda, COD and WhatsApp checkout wired in. Live in 24 hours, under your name.</p>
+      <div class="rv mt-8 flex flex-col sm:flex-row gap-3" style="--d:.21s">
+        <a href="#sandbox" class="btn btn-em !min-h-[54px]">Explore Live Funnel Sandbox <svg class="w-5 h-5"><use href="#arrow"/></svg></a>
+        <a href="#rates" class="btn btn-line !min-h-[54px]">See Agency Pricing</a>
       </div>
-
-      <!-- Trust Metrics -->
-      <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-xl mx-auto mt-12 pt-8 border-t border-[#1F2428]">
-        <div>
-          <div class="text-xl sm:text-2xl font-extrabold text-white">&lt; 0.8s</div>
-          <div class="text-xs text-gray-400 mt-1">Mobile Load Speed</div>
-        </div>
-        <div>
-          <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">24 Hrs</div>
-          <div class="text-xs text-gray-400 mt-1">Turnaround Time</div>
-        </div>
-        <div>
-          <div class="text-xl sm:text-2xl font-extrabold text-white">100%</div>
-          <div class="text-xs text-gray-400 mt-1">White-Label Ready</div>
+    </div>
+    <div class="rv min-w-0" style="--d:.2s">
+      <div class="funnel" role="img" aria-label="Ad clicks from Meta and TikTok converge into the Saffra engine, which prints a paid order receipt.">
+        <svg class="wires" viewBox="0 0 520 600" id="wires" aria-hidden="true"></svg>
+        <span class="absolute left-0 top-0 num text-[13px] text-[#C3CBC8] bg-obsidian pr-2">Meta clicks</span>
+        <span class="absolute right-0 top-0 num text-[13px] text-[#C3CBC8] bg-obsidian pl-2">TikTok clicks</span>
+        <div class="core"><svg class="w-[58%] h-[58%]"><use href="#mark"/></svg></div>
+        <div class="printer" aria-hidden="true">
+          <div class="receipt num" id="heroReceipt"></div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+  <dl class="rv mt-12 lg:mt-8 grid grid-cols-2 lg:grid-cols-4 border-y border-line">
+    <div class="py-6 pr-4"><dd class="num text-3xl sm:text-[2.6rem] leading-none font-bold tracking-tight">0.4s</dd><dt class="mt-2.5 text-mute">Avg Load</dt></div>
+    <div class="py-6 pl-5 lg:pl-8 border-l border-line"><dd class="num text-3xl sm:text-[2.6rem] leading-none font-bold tracking-tight">24h</dd><dt class="mt-2.5 text-mute">Delivery</dt></div>
+    <div class="py-6 pr-4 lg:pl-8 border-t lg:border-t-0 lg:border-l border-line"><dd class="num text-3xl sm:text-[2.6rem] leading-none font-bold tracking-tight text-em">+38%</dd><dt class="mt-2.5 text-mute">Avg CVR Lift</dt></div>
+    <div class="py-6 pl-5 lg:pl-8 border-t lg:border-t-0 border-l border-line"><dd class="num text-3xl sm:text-[2.6rem] leading-none font-bold tracking-tight">100%</dd><dt class="mt-2.5 text-mute">White-Label</dt></div>
+  </dl>
+</section>
 
-  <!-- Interactive Live Demo Sandbox -->
-  <section id="demos" class="py-14 px-4 sm:px-6 border-t border-[#1F2428] bg-[#0E1113]">
-    <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-8">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">Interactive Funnel Previews</h2>
-        <p class="text-sm text-gray-400">Click around below—this is the exact speed and checkout experience your clients get.</p>
-      </div>
+<!-- ───────── Sandbox ───────── -->
+<section id="sandbox" class="max-w-[1240px] mx-auto px-5 sm:px-8 pt-24 sm:pt-36">
+  <div class="text-center max-w-3xl mx-auto">
+    <h2 class="rv display">Be the customer. Place an order.</h2>
+    <p class="rv mt-5 text-lg text-[#B4BDB9]" style="--d:.07s">These are working funnels, not screenshots. Tap through one the way your ad traffic would, and watch what your tracking sees.</p>
+  </div>
+  <div class="rv mt-9 max-w-[560px] mx-auto" style="--d:.12s">
+    <div class="seg glass" data-on="a" id="seg" role="tablist" aria-label="Choose a funnel">
+      <i aria-hidden="true"></i>
+      <button type="button" role="tab" id="tab-a" aria-controls="phone-a" aria-selected="true">COD + InstaPay store</button>
+      <button type="button" role="tab" id="tab-b" aria-controls="phone-b" aria-selected="false" tabindex="-1">Arabic course / clinic</button>
+    </div>
+  </div>
 
-      <!-- Tab Switcher -->
-      <div class="flex justify-center gap-2 sm:gap-3 mb-8">
-        <button id="btn-tab-ecom" onclick="switchTab('ecom')" class="tab-active px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer">
-          1. E-Commerce Product Funnel
-        </button>
-        <button id="btn-tab-lead" onclick="switchTab('lead')" class="tab-inactive px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer">
-          2. Course / Clinic InstaPay Funnel
-        </button>
-      </div>
+  <div class="mt-12 grid gap-10 lg:grid-cols-[1fr_360px_1fr] lg:gap-12 items-center">
+    <div class="rv order-2 lg:order-1 min-w-0">
+      <h3 id="sbTitle" class="text-2xl font-extrabold tracking-[-.02em]"></h3>
+      <p id="sbText" class="mt-3 text-[#B4BDB9] leading-relaxed"></p>
+      <ul id="hints" class="mt-6 grid gap-1"></ul>
+    </div>
 
-      <!-- DEMO 1: E-Commerce COD + InstaPay Funnel -->
-      <div id="demo-ecom" class="max-w-md mx-auto rounded-2xl border border-[#282E34] bg-[#131619] overflow-hidden shadow-2xl">
-        <!-- Mock Browser Header -->
-        <div class="px-4 py-2.5 bg-[#0B0D0E] border-b border-[#1F2428] flex items-center justify-between">
-          <div class="flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-red-500/70"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/70"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/70"></span>
-          </div>
-          <span class="text-[11px] text-gray-500 font-mono">store-drop.vercel.app</span>
-          <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold">LIVE DEMO</span>
-        </div>
-
-        <!-- Promo Banner -->
-        <div class="bg-emerald-500 text-black text-center text-xs font-bold py-1.5 px-2 font-arabic">
-          🔥 عرض لفترة محدودة — شحن مجاني عند طلب قطعتين أو أكثر
-        </div>
-
-        <div class="p-5">
-          <!-- Product Card -->
-          <div class="flex items-center gap-4 mb-5">
-            <div class="w-20 h-20 rounded-xl bg-gradient-to-br from-emerald-500/20 to-gray-800 border border-[#282E34] flex items-center justify-center shrink-0">
-              <span class="text-2xl">🧥</span>
+    <div class="rv order-1 lg:order-2 min-w-0" style="--d:.08s">
+      <!-- Mode A -->
+      <div class="phone" id="phone-a" role="tabpanel" aria-labelledby="tab-a">
+        <div class="screen">
+          <div class="status"><span>9:41</span><span>4G</span></div>
+          <div class="body" tabindex="0" aria-label="Store demo">
+            <div class="relative mx-4 rounded-2xl overflow-hidden bg-[#CFE3DA] h-[196px]">
+              <svg viewBox="0 0 320 200" class="w-full h-full" role="img" aria-label="Forest green oversized hoodie">
+                <defs><linearGradient id="hg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#1F6B50"/><stop offset="1" stop-color="#0E3F2F"/></linearGradient></defs>
+                <circle cx="160" cy="104" r="112" fill="#BAD6CA"/>
+                <ellipse cx="160" cy="193" rx="96" ry="8" fill="#97BBAB"/>
+                <path fill="url(#hg)" d="M118 44C96 50 80 60 74 76L52 158c-2 8 2 13 9 15l19 5c5 1 8-2 9-6l9-32v44c0 6 4 9 9 9h106c5 0 9-3 9-9v-44l9 32c1 4 4 7 9 6l19-5c7-2 11-7 9-15L246 76c-6-16-22-26-44-32z"/>
+                <path fill="#0B3527" d="M98 140l7-34-1 78-6 5zM222 140l-7-34 1 78 6 5z"/>
+                <path fill="#17583F" d="M116 48c4-27 24-38 44-38s40 11 44 38c-8 16-26 27-44 27s-36-11-44-27z"/>
+                <path fill="#08281D" d="M131 46c2-16 15-24 29-24s27 8 29 24c-6 9-17 15-29 15s-23-6-29-15z"/>
+                <path fill="none" stroke="#E9F3EE" stroke-width="3" stroke-linecap="round" d="M146 68c-2 12 1 20-1 31M174 68c2 10-1 17 1 26"/>
+                <path fill="#145039" stroke="#0B3527" stroke-width="2" d="M128 138h64l12 34h-88z"/>
+                <path stroke="#0B3527" stroke-width="2" d="M98 181h124"/>
+                <path fill="none" stroke="#3B8A6C" stroke-width="2" d="M118 45C97 51 81 61 75 76l-15 58"/>
+              </svg>
+              <span class="absolute left-3 top-3 rounded-md bg-[#0D1311] text-white text-xs font-bold px-2 py-1">Save 300 EGP</span>
             </div>
-            <div>
-              <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">Heavyweight Drop</span>
-              <h3 class="text-lg font-extrabold text-white leading-snug">Oversized Essential Hoodie</h3>
-              <div class="flex items-center gap-2 mt-1">
-                <span class="text-lg font-extrabold text-emerald-400">850 EGP</span>
-                <span class="text-xs text-gray-500 line-through">1,150 EGP</span>
+            <div class="px-4 pt-3.5 pb-4">
+              <div class="flex items-start justify-between gap-3">
+                <h4 class="font-extrabold text-[17px] leading-tight tracking-[-.02em]">Oversized Essential Hoodie</h4>
+                <p class="text-right shrink-0 leading-tight"><b class="block text-[17px]">850 EGP</b><s class="text-xs text-[#5D6864]">1,150 EGP</s></p>
+              </div>
+              <div class="grid grid-cols-4 gap-2 mt-3" id="sizes" role="group" aria-label="Size"></div>
+              <div class="grid grid-cols-[116px_1fr] gap-2 mt-2.5">
+                <div class="flex items-center justify-between rounded-[11px] border-[1.5px] border-[#D9DEDB] h-[46px]" role="group" aria-label="Quantity">
+                  <button type="button" id="minus" class="w-10 h-full text-xl font-bold disabled:opacity-30" aria-label="Remove one">&minus;</button>
+                  <output id="qty" class="font-extrabold" aria-live="polite">1</output>
+                  <button type="button" id="plus" class="w-10 h-full text-xl font-bold disabled:opacity-30" aria-label="Add one">+</button>
+                </div>
+                <select id="gov" aria-label="Governorate" class="min-w-0 w-full h-[46px] rounded-[11px] border-[1.5px] border-[#D9DEDB] bg-white text-[#0D1311] px-2.5 font-semibold text-[16px]" style="color-scheme:light"></select>
+              </div>
+              <div class="mt-2.5 rounded-xl bg-[#EDF3F0] px-3 py-2.5">
+                <p id="shipMsg" class="text-[13px] font-bold" aria-live="polite"></p>
+                <div class="mt-1.5 h-1.5 rounded-full bg-[#D0DBD6] overflow-hidden"><div id="shipBar" class="h-full rounded-full bg-em origin-left transition-transform duration-700"></div></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 mt-2.5" id="pays" role="group" aria-label="Payment method"></div>
+              <dl class="mt-3 text-sm grid gap-1">
+                <div class="flex justify-between"><dt class="text-[#55605C]">Subtotal</dt><dd id="sub" class="font-semibold"></dd></div>
+                <div class="flex justify-between"><dt class="text-[#55605C]">Shipping</dt><dd id="ship" class="font-semibold"></dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="dock">
+            <div class="flex justify-between items-baseline mb-2"><span class="text-sm font-semibold">Total</span><b id="total" class="text-xl tracking-[-.02em]"></b></div>
+            <button type="button" id="orderA" class="w-full min-h-[50px] rounded-xl bg-em text-[#03110C] font-extrabold text-[15px] active:scale-[.98] transition">Generate WhatsApp Order</button>
+          </div>
+          <div class="chat" id="chat-a" role="dialog" aria-label="WhatsApp order preview" inert></div>
+        </div>
+      </div>
+
+      <!-- Mode B -->
+      <div class="phone dark" id="phone-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+        <div class="screen ar" dir="rtl" lang="ar">
+          <div class="status font-sans"><span>9:41</span><span>4G</span></div>
+          <div class="body" tabindex="0" aria-label="تجربة صفحة الحجز">
+            <div class="px-4 pb-4">
+              <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white/[.07]" id="kinds" role="group" aria-label="نوع الصفحة"></div>
+              <h4 id="bTitle" class="mt-4 text-[22px] font-extrabold leading-[1.45]"></h4>
+              <p id="bText" class="mt-1 text-sm leading-relaxed text-[#B3BCCF]"></p>
+              <div id="tiers" class="grid gap-2 mt-4" role="group" aria-label="اختر الباقة"></div>
+              <div class="mt-4 rounded-2xl bg-white/[.07] p-3.5">
+                <p class="text-sm text-[#CCD3E2]">حوّل <b id="bAmount" class="text-white"></b> على إنستاباي:</p>
+                <button type="button" id="copyIpa" class="mt-2 w-full min-h-[48px] rounded-xl bg-white text-[#0B1120] px-3 flex items-center justify-between gap-2 font-bold">
+                  <bdi dir="ltr" class="num text-[13px]">saffra.demo@instapay</bdi>
+                  <span id="ipaState" class="text-[13px] rounded-lg bg-[#0B1120] text-white px-2.5 py-1 transition-colors shrink-0">نسخ</span>
+                </button>
               </div>
             </div>
           </div>
-
-          <!-- Size Selector -->
-          <div class="mb-4">
-            <label class="block text-xs font-semibold text-gray-400 mb-1.5">Select Size:</label>
-            <div class="grid grid-cols-4 gap-2" id="size-group">
-              <button type="button" onclick="selectSize(this, 'S')" class="size-btn py-2 rounded-lg border border-[#282E34] text-xs font-bold text-gray-300 hover:border-emerald-500">S</button>
-              <button type="button" onclick="selectSize(this, 'M')" class="size-btn py-2 rounded-lg border border-emerald-500 bg-emerald-500/15 text-xs font-bold text-emerald-400">M</button>
-              <button type="button" onclick="selectSize(this, 'L')" class="size-btn py-2 rounded-lg border border-[#282E34] text-xs font-bold text-gray-300 hover:border-emerald-500">L</button>
-              <button type="button" onclick="selectSize(this, 'XL')" class="size-btn py-2 rounded-lg border border-[#282E34] text-xs font-bold text-gray-300 hover:border-emerald-500">XL</button>
-            </div>
+          <div class="dock">
+            <button type="button" id="orderB" class="w-full min-h-[52px] rounded-xl bg-[#F2C66D] text-[#1A1200] font-extrabold text-[15px] active:scale-[.98] transition">حوّلت المبلغ، أكّد على واتساب</button>
           </div>
+          <div class="chat" id="chat-b" role="dialog" aria-label="معاينة رسالة واتساب" inert></div>
+        </div>
+      </div>
+    </div>
 
-          <!-- Governorate & Quantity -->
-          <div class="grid grid-cols-2 gap-3 mb-4">
-            <div>
-              <label class="block text-xs font-semibold text-gray-400 mb-1.5">Quantity:</label>
-              <div class="flex items-center justify-between bg-[#0B0D0E] border border-[#282E34] rounded-lg px-3 py-1.5">
-                <button type="button" onclick="updateQty(-1)" class="text-gray-400 hover:text-white font-bold px-1">-</button>
-                <span id="ecom-qty" class="text-sm font-bold text-white">1</span>
+    <div class="rv order-3 min-w-0" style="--d:.16s">
+      <div class="spot p-5">
+        <div class="flex items-center justify-between gap-3">
+          <h3 class="font-bold">What your tracking sees</h3>
+          <button type="button" id="resetDemo" class="text-sm font-semibold text-mint min-h-[44px] px-2 hover:text-white">Reset demo</button>
+        </div>
+        <ol id="log" class="log num text-[13px] mt-2 h-[318px] overflow-hidden grid content-start gap-2" aria-live="off"></ol>
+        <p class="mt-3 pt-3 border-t border-line text-[13px] text-mute">Simulated events. Nothing here is sent, ordered or charged.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── Engine: benchmark + bento ───────── -->
+<section id="engine" class="max-w-[1240px] mx-auto px-5 sm:px-8 pt-24 sm:pt-36">
+  <h2 class="rv display max-w-4xl">You paid for the click. Then the page made them wait.</h2>
+
+  <div class="rv spot mt-10 p-5 sm:p-9" id="bench">
+    <div class="grid gap-7">
+      <div>
+        <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-1 mb-3"><h3 class="text-lg font-bold">Bloated WordPress / Linktree</h3><p id="slowOut" class="text-mute">53% ad bounce</p></div>
+        <div class="track"><div class="fill slow" id="fSlow"></div><b class="num absolute right-4 inset-y-0 grid place-items-center text-xl" id="tSlow">4.2s</b></div>
+      </div>
+      <div>
+        <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-1 mb-3"><h3 class="text-lg font-bold">Saffra Engine</h3><p id="fastOut" class="text-mint font-semibold">Maximum ROAS</p></div>
+        <div class="track"><div class="fill fast" id="fFast"></div><b class="num absolute left-[12%] inset-y-0 grid place-items-center text-xl text-mint" id="tFast">0.4s</b></div>
+      </div>
+    </div>
+    <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+      <button type="button" id="replay" class="btn btn-line"><svg viewBox="0 0 20 20" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10a6.5 6.5 0 1 0 2-4.7L3.5 7.2M3.5 3v4.2h4.2"/></svg>Replay in real time</button>
+      <p class="text-sm text-mute">Both bars run at true speed. Load times are illustrative for a phone on 4G.</p>
+    </div>
+    <div class="mt-8 pt-8 border-t border-line grid lg:grid-cols-2 gap-x-14 gap-y-6 items-center">
+      <div>
+        <label for="spend" class="flex justify-between gap-4 font-semibold"><span>Your monthly ad spend</span><span id="spendOut" class="num"></span></label>
+        <input id="spend" type="range" min="5000" max="200000" step="5000" value="60000">
+      </div>
+      <p class="text-[#B4BDB9]"><b id="wasteOut" class="num block text-3xl sm:text-4xl text-white tracking-tight"></b><span class="block mt-1.5">spent each month on visitors who leave before the slow page opens, at a 53% bounce.</span></p>
+    </div>
+    <p class="mt-6 text-[13px] text-mute">53% figure: Google (2016), share of mobile visits abandoned when a page takes over 3 seconds to load.</p>
+  </div>
+
+  <h2 class="rv display max-w-4xl mt-24 sm:mt-32">Why Top Media Buyers Switch to Saffra</h2>
+  <div class="mt-10 grid lg:grid-cols-12 gap-4">
+    <article class="rv spot lg:col-span-7 p-6 sm:p-8 flex flex-col">
+      <svg viewBox="0 0 560 210" class="dia w-full h-auto mb-7" role="img" aria-label="A slow request detours through theme, plugins and a database; a Saffra request goes straight from phone to edge.">
+        <g fill="none" stroke="#4C5558" stroke-width="2" stroke-dasharray="4 6"><path d="M62 96V34H114M234 34h14M368 34h14M502 34h12v66"/></g>
+        <g font-family="JetBrains Mono, monospace" font-size="14" text-anchor="middle" fill="#A3ADA9">
+          <g fill="#14181A" stroke="#343B3E"><rect x="114" y="14" width="120" height="40" rx="9"/><rect x="248" y="14" width="120" height="40" rx="9"/><rect x="382" y="14" width="120" height="40" rx="9"/></g>
+          <text x="174" y="40">Theme</text><text x="308" y="40">Plugins</text><text x="442" y="40">Database</text>
+        </g>
+        <path d="M86 146H488" stroke="#10B981" stroke-width="3"/>
+        <path class="shot" style="--t:1.5s;--w:0s" pathLength="100" d="M86 146H488" stroke="#fff" stroke-width="4"/>
+        <rect x="38" y="98" width="48" height="92" rx="10" fill="#0A0C0D" stroke="#DDE4E1" stroke-width="2"/><rect x="46" y="112" width="32" height="30" rx="4" fill="#10B981"/><path d="M46 152h32M46 161h22" stroke="#6B7572" stroke-width="4" stroke-linecap="round"/><path d="M56 181h12" stroke="#DDE4E1" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="514" cy="146" r="40" fill="rgba(16,185,129,.16)"/><circle cx="514" cy="146" r="26" fill="#0A0C0D" stroke="#10B981" stroke-width="2"/><svg x="500" y="132" width="28" height="28"><use href="#mark"/></svg>
+        <text x="287" y="176" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle" fill="#6EE7B7">HTML from the nearest edge</text>
+      </svg>
+      <h3 class="text-2xl font-extrabold tracking-[-.02em] mt-auto">Sub-Second Edge Architecture</h3>
+      <p class="mt-2.5 text-[#B4BDB9] leading-relaxed">One hand-coded file, cached close to the buyer. Zero plugins and zero database lag, even on 4G mobile data.</p>
+    </article>
+
+    <article class="rv spot lg:col-span-5 p-6 sm:p-8 flex flex-col" style="--d:.08s">
+      <svg viewBox="0 0 400 230" class="w-full h-auto mb-7" role="img" aria-label="Checkout options: cash on delivery, InstaPay, Telda and WhatsApp are on. The international card form is off.">
+        <g font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700">
+          <g fill="#14181A" stroke="#2C3335"><rect x="1" y="1" width="194" height="70" rx="14"/><rect x="205" y="1" width="194" height="70" rx="14"/><rect x="1" y="81" width="194" height="70" rx="14"/><rect x="205" y="81" width="194" height="70" rx="14"/></g>
+          <g fill="none" stroke="#6EE7B7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M18 26h30v20H18zM29 36a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/><path d="M224 40h26l-7-7M252 32h-26l7-7"/><path d="M20 104h28v22H20zM20 111h28"/><path d="M224 127l3-8a12 12 0 1 1 5 5z"/>
+          </g>
+          <g fill="#F4F6F5"><text x="60" y="42">COD</text><text x="264" y="42">InstaPay</text><text x="60" y="122">Telda</text><text x="264" y="122">WhatsApp</text></g>
+          <g fill="#10B981"><circle cx="176" cy="36" r="5"/><circle cx="380" cy="36" r="5"/><circle cx="176" cy="116" r="5"/><circle cx="380" cy="116" r="5"/></g>
+          <rect x="1" y="162" width="398" height="62" rx="14" fill="none" stroke="#2C3335" stroke-dasharray="5 6"/>
+          <text x="20" y="199" fill="#8A9490" font-weight="500">Card number, CVC, ZIP code</text><path d="M16 194h226" stroke="#8A9490" stroke-width="1.5"/>
+        </g>
+      </svg>
+      <h3 class="text-2xl font-extrabold tracking-[-.02em] mt-auto">Native Egyptian Payment UX</h3>
+      <p class="mt-2.5 text-[#B4BDB9] leading-relaxed">Built around how your buyers already pay: COD, InstaPay, Telda and WhatsApp. Not a Western Stripe form with an Arabic label.</p>
+    </article>
+
+    <article class="rv spot lg:col-span-5 p-6 sm:p-8 flex flex-col">
+      <svg viewBox="0 0 400 230" class="w-full h-auto mb-7" role="img" aria-label="A 24-hour dial next to three client pages carrying your agency's label.">
+        <g id="dial" transform="translate(112 115)"></g>
+        <circle cx="112" cy="115" r="72" fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round" stroke-dasharray="424 453" transform="rotate(-90 112 115)"/>
+        <text x="112" y="129" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="38" fill="#fff">24h</text>
+        <g stroke="#343B3E" fill="#14181A"><rect x="292" y="24" width="96" height="150" rx="12"/><rect x="266" y="40" width="96" height="150" rx="12"/><rect x="240" y="56" width="96" height="150" rx="12" fill="#1A1F22" stroke="#56605F"/></g>
+        <rect x="250" y="66" width="76" height="26" rx="6" fill="#F4F6F5"/><text x="288" y="84" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#0B0F0D">Your logo</text>
+        <path d="M252 110h72M252 124h54M252 138h64" stroke="#4C5558" stroke-width="6" stroke-linecap="round"/><rect x="250" y="174" width="76" height="20" rx="6" fill="#10B981"/>
+      </svg>
+      <h3 class="text-2xl font-extrabold tracking-[-.02em] mt-auto">24-Hour White-Label Execution</h3>
+      <p class="mt-2.5 text-[#B4BDB9] leading-relaxed">Zero Saffra branding on the page or in the code. Built for agencies scaling multiple ad accounts at once.</p>
+    </article>
+
+    <article class="rv spot lg:col-span-7 p-6 sm:p-8 flex flex-col" style="--d:.08s">
+      <svg viewBox="0 0 560 250" class="dia w-full h-auto mb-7" role="img" aria-label="Mobile page layout with a social proof strip, one-screen offer and a sticky order button, completing checkout in 15 seconds.">
+        <path d="M194 250V32a24 24 0 0 1 24-24h124a24 24 0 0 1 24 24v218" fill="#0A0C0D" stroke="#DDE4E1" stroke-width="2"/>
+        <rect x="208" y="26" width="144" height="70" rx="10" fill="#1E2528"/><path d="M208 86l40-32 28 22 24-18 52 38H218a10 10 0 0 1-10-10z" fill="#2F393C"/>
+        <rect x="208" y="106" width="144" height="26" rx="7" fill="#1E2528"/><g fill="#F4F6F5"><circle cx="222" cy="119" r="7"/><circle cx="233" cy="119" r="7" fill="#B9C2BE"/><circle cx="244" cy="119" r="7" fill="#8A9490"/></g><path d="M262 119h76" stroke="#8A9490" stroke-width="5" stroke-linecap="round"/>
+        <path d="M211 150h138M211 165h96M211 180h118" stroke="#3B4447" stroke-width="7" stroke-linecap="round"/>
+        <rect x="208" y="200" width="144" height="38" rx="10" fill="#10B981"/><text x="280" y="225" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" fill="#03110C">Order now</text>
+        <g stroke="#6EE7B7" stroke-width="1.5" fill="none"><path d="M352 219h48M208 119h-48M352 61h48"/></g><g fill="#6EE7B7"><circle cx="352" cy="219" r="4"/><circle cx="208" cy="119" r="4"/><circle cx="352" cy="61" r="4"/></g>
+        <g font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700" fill="#F4F6F5"><text x="410" y="225">Sticky CTA</text><text x="150" y="125" text-anchor="end">Social proof</text><text x="410" y="67">Offer first</text></g>
+        <text x="20" y="218" font-family="JetBrains Mono, monospace" font-weight="700" font-size="40" fill="#fff">15s</text><text x="20" y="246" font-family="Plus Jakarta Sans, sans-serif" font-size="15" fill="#9BA5A1">to check out</text>
+      </svg>
+      <h3 class="text-2xl font-extrabold tracking-[-.02em] mt-auto">Conversion-First Copy &amp; Layout</h3>
+      <p class="mt-2.5 text-[#B4BDB9] leading-relaxed">Sticky mobile CTAs, social proof strips and frictionless 15-second checkouts. Every block has to earn the next scroll.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ───────── Process ───────── -->
+<section id="process" class="max-w-[1240px] mx-auto px-5 sm:px-8 pt-24 sm:pt-36">
+  <h2 class="rv display max-w-3xl">Brief today. Live ads tomorrow.</h2>
+  <ol class="relative mt-12 grid md:grid-cols-3 gap-y-12 md:gap-x-10">
+    <span class="rail in-view left-[23px] top-6 bottom-16 w-0.5 md:left-0 md:right-0 md:top-[23px] md:bottom-auto md:w-auto md:h-0.5" aria-hidden="true"></span>
+    <li class="rv relative pl-[72px] md:pl-0">
+      <span class="num absolute left-0 top-0 md:static grid place-items-center w-12 h-12 rounded-xl bg-[#0D1012] border border-white/20 font-bold">01</span>
+      <h3 class="md:mt-7 text-xl sm:text-2xl font-extrabold tracking-[-.02em]">Send Raw Offer &amp; Photos</h3>
+      <p class="mt-3 text-[#B4BDB9] leading-relaxed">Price, product photos, shipping rates and your InstaPay handle. Phone photos and a voice note are enough.</p>
+    </li>
+    <li class="rv relative pl-[72px] md:pl-0" style="--d:.12s">
+      <span class="num absolute left-0 top-0 md:static grid place-items-center w-12 h-12 rounded-xl bg-[#0D1012] border border-white/20 font-bold">02</span>
+      <h3 class="md:mt-7 text-xl sm:text-2xl font-extrabold tracking-[-.02em]">We Engineer &amp; Deploy in 24h</h3>
+      <p class="mt-3 text-[#B4BDB9] leading-relaxed">We write the copy in Arabic and English, code the page, wire the checkout and put it live on edge hosting.</p>
+    </li>
+    <li class="rv relative pl-[72px] md:pl-0" style="--d:.24s">
+      <span class="num absolute left-0 top-0 md:static grid place-items-center w-12 h-12 rounded-xl bg-em text-[#03110C] font-bold">03</span>
+      <h3 class="md:mt-7 text-xl sm:text-2xl font-extrabold tracking-[-.02em]">Launch Ads &amp; Scale ROAS</h3>
+      <p class="mt-3 text-[#B4BDB9] leading-relaxed">Paste the link into Ads Manager. Orders arrive on WhatsApp with size, governorate, payment method and total already filled in.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ───────── Pricing ───────── -->
+<section id="rates" class="max-w-[1240px] mx-auto px-5 sm:px-8 pt-24 sm:pt-36">
+  <h2 class="rv display max-w-3xl">White-label rates you can mark up.</h2>
+  <p class="rv mt-5 text-lg text-[#B4BDB9] max-w-2xl" style="--d:.07s">Fixed prices in EGP. Half to start, half on delivery, by InstaPay or Telda.</p>
+  <div class="mt-12 grid lg:grid-cols-[1fr_1.12fr_1fr] gap-4 lg:gap-5 items-center" id="tiersOut"></div>
+</section>
+
+<!-- ───────── FAQ ───────── -->
+<section id="faq" class="max-w-[1240px] mx-auto px-5 sm:px-8 pt-24 sm:pt-36 grid lg:grid-cols-[.8fr_1.2fr] gap-10">
+  <h2 class="rv display">Before you send the deposit</h2>
+  <div class="rv border-t border-line" id="faqs" style="--d:.08s"></div>
+</section>
+
+<!-- ───────── Final conversion card ───────── -->
+<section id="launch" class="max-w-[1240px] mx-auto px-5 sm:px-8 pt-24 sm:pt-36">
+  <div class="rv spot !rounded-[28px] p-6 sm:p-12 !bg-[#0D1012]" style="box-shadow:0 0 120px rgba(16,185,129,.13)">
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-16">
+      <div>
+        <h2 class="display">Send the campaign link. We&rsquo;ll take the next 24 hours.</h2>
+        <p class="mt-5 text-lg text-[#B4BDB9] leading-relaxed">Reply to us on Messenger or Instagram DM with the ad or page you&rsquo;re running now. Fill this in and we&rsquo;ll write the message for you.</p>
+      </div>
+      <form id="brief" class="grid gap-4" novalidate>
+        <div><label for="link" class="block font-semibold mb-2">Campaign or page link</label><input id="link" class="field" type="url" inputmode="url" autocomplete="url" placeholder="https://"></div>
+        <div><label for="pack" class="block font-semibold mb-2">What you need</label><select id="pack" class="field"></select></div>
+        <div class="rounded-xl bg-[#090B0C] border border-line p-4"><p class="text-sm text-mute mb-1.5">Your message</p><p id="msg" class="leading-relaxed" style="overflow-wrap:anywhere"></p></div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <a id="goMsgr" class="btn btn-em" target="_blank" rel="noopener">Copy &amp; open Messenger</a>
+          <a id="goIg" class="btn btn-line" target="_blank" rel="noopener">Copy &amp; open Instagram</a>
+        </div>
+        <p class="text-sm text-mute">Your message is copied first. Paste it into our chat and hit send.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="max-w-[1240px] mx-auto px-5 sm:px-8 mt-20 pb-10">
+  <div class="border-t border-line pt-8 flex flex-col md:flex-row gap-6 md:items-center justify-between">
+    <a href="#top" class="flex items-center gap-2.5" aria-label="Saffra, back to top"><svg class="w-7 h-7"><use href="#mark"/></svg><span class="text-[1.3rem] font-extrabold tracking-[-.03em]">Saffra<span class="text-em">.</span></span></a>
+    <nav class="flex flex-wrap gap-x-6 text-[#C3CBC8]" aria-label="Footer"><a class="py-2.5 hover:text-white" href="#sandbox">Live Sandbox</a><a class="py-2.5 hover:text-white" href="#engine">The Engine</a><a class="py-2.5 hover:text-white" href="#process">Process</a><a class="py-2.5 hover:text-white" href="#rates">Agency Rates</a><a class="py-2.5 hover:text-white" href="#faq">FAQ</a></nav>
+    <p class="text-sm text-mute">&copy; <span id="year">2026</span> Saffra Studio</p>
+  </div>
+</footer>
+
+<div class="toast glass rounded-xl px-5 py-3.5 font-semibold" id="toast" role="status"></div>
+
+<script>
+{
+  /* ── Edit me ────────────────────────────────────────────────
+     Add your usernames so the buttons open a chat with Saffra.
+     Left empty, they open the visitor's own inbox, where your
+     outreach message is waiting.                              */
+  const CONTACT = {
+    messenger: '',   // Facebook page username, e.g. 'yourpage'
+    instagram: ''    // Instagram username, without @
+  };
+
+  const $ = id => document.getElementById(id);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const egp = n => n.toLocaleString('en-US') + ' EGP';
+  const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* Cursor light: one frame-throttled listener for page and cards */
+  let queued = false, ev;
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    ev = e;
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      document.documentElement.style.setProperty('--mx', ev.clientX + 'px');
+      document.documentElement.style.setProperty('--my', ev.clientY + 'px');
+      const card = ev.target.closest?.('.spot');
+      if (card) {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--cx', ev.clientX - r.left + 'px');
+        card.style.setProperty('--cy', ev.clientY - r.top + 'px');
+      }
+    });
+  }, { passive: true });
+
+  /* Clipboard with fallback */
+  const copy = async text => {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch {
+      const t = Object.assign(document.createElement('textarea'), { value: text });
+      t.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(t); t.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch {}
+      t.remove(); return ok;
+    }
+  };
+  let toastT;
+  const toast = m => { $('toast').textContent = m; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), 3200); };
+
+  /* Mobile menu */
+  const menu = open => { $('menu').hidden = !open; $('menuBtn').setAttribute('aria-expanded', open); };
+  $('menuBtn').onclick = () => menu($('menu').hidden);
+  $('menu').onclick = e => e.target.closest('a') && menu(false);
+
+  /* ── Hero funnel ── */
+  {
+    let w = '', s = '';
+    for (let i = 0; i < 27; i++) {
+      const x = 8 + i * 19.4, d = `M${x} 34C${x} 170 ${260 + (i - 13) * 2.4} 130 ${260 + (i - 13) * 2.4} 250`;
+      w += `<path class="wire" d="${d}"/>`;
+      if (i % 2 === 0) s += `<path class="shot" pathLength="100" d="${d}" stroke="${i % 4 ? '#fff' : '#10B981'}" style="--t:${(2.1 + (i * 7 % 5) * .35).toFixed(2)}s;--w:-${(i * 1.37 % 3).toFixed(2)}s"/>`;
+    }
+    $('wires').innerHTML = w + s;
+    const orders = [
+      ['Hoodie, L x2', '1,700 EGP', 'Free', '1,700 EGP', 'InstaPay'],
+      ['Ads course, Pro', '3,500 EGP', 'Online', '3,500 EGP', 'Telda'],
+      ['Hoodie, M x1', '850 EGP', '75 EGP', '925 EGP', 'COD, Alexandria']
+    ];
+    let k = 0;
+    const print = () => {
+      const [item, price, ship, total, pay] = orders[k++ % orders.length], r = $('heroReceipt');
+      const row = (a, b) => `<div style="display:flex;justify-content:space-between;gap:10px"><span>${a}</span><span>${b}</span></div>`;
+      r.innerHTML = `<div style="color:#55605C;margin-bottom:8px">Sample order</div>${row(item, price)}${row('Shipping', ship)}<div style="border-top:1.5px dashed #A9B3AF;margin:9px 0"></div><div style="font-weight:700;font-size:17px">${row('Total', total)}</div><div style="margin-top:9px;background:#10B981;color:#03110C;font-weight:700;padding:6px 9px;border-radius:6px">${pay}</div>`;
+      r.classList.remove('print'); void r.offsetWidth; r.classList.add('print');
+    };
+    print();
+    if (!still) setInterval(() => document.hidden || print(), 6500);
+  }
+
+  /* ── Sandbox ── */
+  const tick = '<svg class="w-3.5 h-3.5 text-[#03110C]"><use href="#tick"/></svg>';
+  const modes = {
+    a: { title: 'Cash on delivery, without the back-and-forth', text: 'The customer picks a size and governorate, sees the real total, and lands in WhatsApp with the whole order typed out.',
+      hints: [['size', 'Pick a different size'], ['gov', 'Change the governorate and watch shipping update'], ['free', 'Set quantity to 2 to unlock free shipping'], ['order', 'Generate the WhatsApp order']] },
+    b: { title: 'Arabic first, not Arabic translated', text: 'Laid out right to left from the first line. The buyer picks a tier, copies the InstaPay handle in one tap and sends proof on WhatsApp.',
+      hints: [['kind', 'Switch between the course and the clinic'], ['tier', 'Choose another tier'], ['copy', 'Copy the InstaPay handle'], ['order', 'Confirm the transfer on WhatsApp']] }
+  };
+  const GOV = { Cairo: 60, Giza: 60, Alexandria: 75, Qalyubia: 70, Sharqia: 80, Dakahlia: 80, Gharbia: 80, 'Port Said': 90, Suez: 90, Fayoum: 95, Minya: 105, Assiut: 110, Sohag: 115, Luxor: 125, Aswan: 130, 'Red Sea': 135 };
+  const KINDS = {
+    course: { tab: 'كورس', title: 'اتعلّم تدير إعلانات بتبيع فعلًا', text: 'تدريب عملي على ميتا وتيك توك، من أول حملة لحد التوسّع.', item: 'كورس الإعلانات المدفوعة', next: 'هنراجع التحويل ونبعتلك رابط الدخول هنا.',
+      tiers: [['أساسي', '12 درس مسجّل', 1900], ['احترافي', 'الدروس + مراجعة حملاتك', 3500], ['متابعة فردية', '4 جلسات خاصة معاك', 6900]] },
+    clinic: { tab: 'عيادة', title: 'ابتسامة واثقة تبدأ بحجز بسيط', text: 'احجز ميعادك أونلاين وادفع بإنستاباي من غير انتظار.', item: 'حجز عيادة أسنان', next: 'هنراجع التحويل ونبعتلك المواعيد المتاحة هنا.',
+      tiers: [['كشف واستشارة', 'فحص كامل وخطة علاج', 400], ['تنظيف وتلميع', 'جلسة واحدة، 45 دقيقة', 900], ['تبييض أسنان', 'جلسة تبييض في العيادة', 3200]] }
+  };
+  const fresh = () => ({ mode: S?.mode || 'a', size: 'M', qty: 1, gov: 'Cairo', pay: 'COD', kind: 'course', tier: 1, done: { a: new Set(), b: new Set() }, log: { a: [], b: [] } });
+  var S; S = fresh();
+  let seq = 0;
+  const sum = () => { const sub = 850 * S.qty, ship = S.qty >= 2 ? 0 : GOV[S.gov]; return { sub, ship, total: sub + ship }; };
+  const orderNo = () => 'SF-' + (2041 + seq++);
+
+  const drawLog = fresh => {
+    const L = S.log[S.mode];
+    const row = ([n, d]) => `<li class="flex justify-between gap-3 rounded-lg px-3 py-2 bg-white/[.045]"><span class="${n === 'Purchase' ? 'text-em font-bold' : 'text-white'}">${n}</span><span class="text-mute text-right truncate">${d}</span></li>`;
+    if (fresh && $('log').children.length) { $('log').insertAdjacentHTML('afterbegin', row(L[0])); while ($('log').children.length > 7) $('log').lastChild.remove(); }
+    else $('log').innerHTML = L.slice(0, 7).map(row).join('');
+  };
+  const track = (name, detail, hint) => {
+    S.log[S.mode].unshift([name, detail]); drawLog(true);
+    if (hint) { S.done[S.mode].add(hint); document.querySelector(`[data-h="${hint}"]`)?.classList.add('done'); }
+  };
+  const drawSide = () => {
+    const m = modes[S.mode];
+    $('sbTitle').textContent = m.title; $('sbText').textContent = m.text;
+    $('hints').innerHTML = m.hints.map(([k, t]) => `<li class="hint flex items-start gap-3 py-2 ${S.done[S.mode].has(k) ? 'done' : ''}" data-h="${k}"><span class="grid place-items-center w-6 h-6 shrink-0 rounded-md border border-white/25">${tick}</span><p class="text-[#C3CBC8]">${t}</p></li>`).join('');
+    drawLog();
+  };
+
+  const drawA = () => {
+    const { sub, ship, total } = sum();
+    document.querySelectorAll('#sizes button').forEach(b => b.setAttribute('aria-pressed', b.textContent === S.size));
+    document.querySelectorAll('#pays button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.pay));
+    $('qty').textContent = S.qty; $('minus').disabled = S.qty === 1; $('plus').disabled = S.qty === 9; $('gov').value = S.gov;
+    $('shipMsg').textContent = ship ? 'Add 1 more for free shipping' : 'FREE SHIPPING UNLOCKED';
+    $('shipMsg').style.color = ship ? '' : '#067A54';
+    $('shipBar').style.transform = `scaleX(${Math.min(S.qty / 2, 1)})`;
+    $('sub').textContent = egp(sub); $('ship').textContent = ship ? egp(ship) : 'Free'; $('total').textContent = egp(total);
+  };
+  const drawB = () => {
+    const k = KINDS[S.kind];
+    $('bTitle').textContent = k.title; $('bText').textContent = k.text;
+    document.querySelectorAll('#kinds button').forEach(b => { const on = b.dataset.v === S.kind; b.setAttribute('aria-pressed', on); b.className = 'min-h-[42px] rounded-lg font-bold text-sm transition ' + (on ? 'bg-white text-[#0B1120]' : 'text-[#CCD3E2]'); });
+    if ($('tiers').dataset.k !== S.kind) {
+      $('tiers').dataset.k = S.kind;
+      $('tiers').innerHTML = k.tiers.map(([n, d, p], i) => `<button type="button" class="tier" data-i="${i}"><span><b class="block text-[15px] leading-snug">${n}</b><span class="block text-[13px] text-[#B3BCCF]">${d}</span></span><b class="text-[15px] whitespace-nowrap">${p.toLocaleString('en-US')} ج.م</b></button>`).join('');
+    }
+    document.querySelectorAll('#tiers button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === S.tier));
+    $('bAmount').textContent = k.tiers[S.tier][2].toLocaleString('en-US') + ' ج.م';
+  };
+
+  /* WhatsApp preview: the bubble shows the same string that is copied or shared */
+  const rich = t => esc(t).replace(/\*([^*\n]+)\*/g, '<b>$1</b>');
+  let back;
+  const closeChat = m => { const c = $('chat-' + m); if (!c.classList.contains('open')) return; c.classList.remove('open'); c.inert = true; back?.focus({ preventScroll: true }); };
+  const openChat = (m, text, reply, L) => {
+    const c = $('chat-' + m); back = document.activeElement;
+    c.innerHTML = `<header class="flex items-center gap-2.5 px-3 pt-[46px] pb-2.5"><button type="button" data-x class="w-10 h-10 grid place-items-center rounded-full hover:bg-white/10" aria-label="${L.back}"><svg class="w-5 h-5" style="transform:${m === 'a' ? 'scaleX(-1)' : 'none'}"><use href="#arrow"/></svg></button><span class="w-9 h-9 rounded-full bg-white/20 grid place-items-center font-bold font-sans">${m === 'a' ? 'H' : 'S'}</span><span class="leading-tight"><b class="block text-[15px]">${L.name}</b><span class="text-[13px] opacity-80">${L.sub}</span></span></header>
+      <div class="flex-1 min-h-0 overflow-y-auto p-3 grid content-start gap-2.5"><div class="bubble me">${rich(text)}</div><div class="bubble them">${reply}</div></div>
+      <div class="p-3 pb-5 grid grid-cols-2 gap-2 bg-[#E3DBD0]"><button type="button" data-c class="min-h-[46px] rounded-xl bg-white font-bold text-sm">${L.copy}</button><a class="min-h-[46px] rounded-xl bg-[#075E54] text-white font-bold text-sm grid place-items-center" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">${L.open}</a></div>`;
+    c.inert = false; void c.offsetWidth; c.classList.add('open');
+    c.querySelector('[data-x]').onclick = () => closeChat(m);
+    c.querySelector('[data-x]').focus({ preventScroll: true });
+    c.querySelector('[data-c]').onclick = async e => { const b = e.currentTarget; b.textContent = await copy(text) ? L.copied : L.fail; setTimeout(() => b.textContent = L.copy, 1800); };
+  };
+  addEventListener('keydown', e => { if (e.key === 'Escape') { closeChat('a'); closeChat('b'); menu(false); } });
+
+  $('sizes').innerHTML = ['S', 'M', 'L', 'XL'].map(s => `<button type="button" class="pill">${s}</button>`).join('');
+  $('pays').innerHTML = [['COD', 'Cash on delivery'], ['InstaPay', 'InstaPay']].map(([v, t]) => `<button type="button" class="pill !text-[13px]" data-v="${v}">${t}</button>`).join('');
+  $('gov').innerHTML = Object.keys(GOV).map(g => `<option>${g}</option>`).join('');
+  $('kinds').innerHTML = Object.entries(KINDS).map(([v, k]) => `<button type="button" data-v="${v}">${k.tab}</button>`).join('');
+
+  $('sizes').onclick = e => { const b = e.target.closest('button'); if (!b || b.textContent === S.size) return; S.size = b.textContent; drawA(); track('CustomizeProduct', 'size ' + S.size, 'size'); };
+  const step = d => { S.qty = Math.min(9, Math.max(1, S.qty + d)); drawA(); track('AddToCart', `qty ${S.qty}, ${egp(sum().total)}`, S.qty >= 2 ? 'free' : ''); };
+  $('minus').onclick = () => step(-1); $('plus').onclick = () => step(1);
+  $('gov').onchange = e => { S.gov = e.target.value; drawA(); track('ShippingRate', sum().ship ? `${S.gov}, ${sum().ship}` : `${S.gov}, free`, 'gov'); };
+  $('pays').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.v === S.pay) return; S.pay = b.dataset.v; drawA(); track('AddPaymentInfo', S.pay); };
+  $('orderA').onclick = () => {
+    const { sub, ship, total } = sum(), n = orderNo();
+    openChat('a', `*New order ${n}*\n\nOversized Essential Hoodie\nSize: ${S.size}\nQuantity: ${S.qty}\nGovernorate: ${S.gov}\n\nSubtotal: ${egp(sub)}\nShipping: ${ship ? egp(ship) : 'Free'}\n*Total: ${egp(total)}*\nPayment: ${S.pay === 'COD' ? 'Cash on delivery' : 'InstaPay'}`,
+      S.pay === 'COD' ? 'Order received. Reply with your street and building number and we&rsquo;ll ship it.' : `Order received. Send ${egp(total)} to <b>saffra.demo@instapay</b>, then reply with the screenshot and your address.`,
+      { name: 'Hoodie Store', sub: 'Demo chat', back: 'Back to store', copy: 'Copy receipt', copied: 'Copied ✓', fail: 'Copy blocked', open: 'Open WhatsApp' });
+    track('InitiateCheckout', n); track('Purchase', egp(total), 'order');
+  };
+
+  $('kinds').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.v === S.kind) return; S.kind = b.dataset.v; S.tier = 1; drawB(); track('ViewContent', S.kind, 'kind'); };
+  $('tiers').onclick = e => { const b = e.target.closest('button'); if (!b || +b.dataset.i === S.tier) return; S.tier = +b.dataset.i; drawB(); track('AddToCart', egp(KINDS[S.kind].tiers[S.tier][2]), 'tier'); };
+  let ipaT;
+  $('copyIpa').onclick = async () => {
+    const ok = await copy('saffra.demo@instapay'), s = $('ipaState');
+    s.textContent = ok ? 'Copied ✓' : 'انسخه يدويًا'; s.style.background = ok ? '#067A54' : '';
+    clearTimeout(ipaT); ipaT = setTimeout(() => { s.textContent = 'نسخ'; s.style.background = ''; }, 2000);
+    if (ok) track('AddPaymentInfo', 'InstaPay', 'copy');
+  };
+  $('orderB').onclick = () => {
+    const k = KINDS[S.kind], t = k.tiers[S.tier], n = orderNo(), p = t[2].toLocaleString('en-US') + ' ج.م';
+    openChat('b', `*تأكيد تحويل رقم ${n}*\n\n${k.item}\nالباقة: ${t[0]}\n*المبلغ: ${p}*\nطريقة الدفع: إنستاباي\nالحساب: \u2068saffra.demo@instapay\u2069\n\nمرفق صورة التحويل.`, 'وصلنا طلبك. ' + k.next,
+      { name: k.item, sub: 'محادثة تجريبية', back: 'رجوع', copy: 'نسخ الرسالة', copied: 'اتنسخت ✓', fail: 'النسخ غير متاح', open: 'افتح واتساب' });
+    track('InitiateCheckout', n); track('Purchase', egp(t[2]), 'order');
+  };
+
+  const setMode = (m, focus) => {
+    S.mode = m; $('seg').dataset.on = m;
+    for (const x of ['a', 'b']) { const t = $('tab-' + x), on = x === m; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $('phone-' + x).hidden = !on; if (on && focus) t.focus(); }
+    if (!S.log[m].length) S.log[m] = [['ViewContent', m === 'a' ? 'hoodie, 850 EGP' : 'course'], ['PageView', m === 'a' ? 'from Meta ad' : 'from TikTok ad']];
+    drawSide();
+    if (!still) $('phone-' + m).animate([{ opacity: 0, transform: 'translateY(22px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)' });
+  };
+  $('tab-a').onclick = () => setMode('a'); $('tab-b').onclick = () => setMode('b');
+  $('seg').onkeydown = e => { if (/^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); setMode(S.mode === 'a' ? 'b' : 'a', true); } };
+  $('resetDemo').onclick = () => { closeChat('a'); closeChat('b'); S = fresh(); drawA(); drawB(); setMode(S.mode); };
+  drawA(); drawB(); setMode('a');
+
+  /* ── Benchmark: real-time race ── */
+  let raf;
+  const race = () => {
+    cancelAnimationFrame(raf);
+    const t0 = performance.now();
+    const paint = t => {
+      const s = Math.min(t, 4.2), f = Math.min(t, .4);
+      $('fSlow').style.transform = `scaleX(${s / 4.2})`; $('fFast').style.transform = `scaleX(${f / 4.2})`;
+      $('tSlow').textContent = s.toFixed(1) + 's'; $('tFast').textContent = f.toFixed(1) + 's';
+      $('slowOut').textContent = t < 4.2 ? 'Still loading' : '53% ad bounce';
+      $('fastOut').textContent = t < .4 ? 'Loading' : 'Maximum ROAS';
+      if (t < 4.2) raf = requestAnimationFrame(n => paint((n - t0) / 1000));
+    };
+    paint(still ? 4.2 : 0);
+  };
+  $('replay').onclick = race;
+  const spend = () => {
+    const r = $('spend'), v = +r.value;
+    r.style.setProperty('--p', (v - r.min) / (r.max - r.min) * 100 + '%');
+    $('spendOut').textContent = egp(v); $('wasteOut').textContent = egp(Math.round(v * .53));
+  };
+  $('spend').oninput = spend; spend();
+
+  $('dial').innerHTML = Array.from({ length: 24 }, (_, i) => `<path d="M0 -${i % 6 ? 92 : 98}V-86" stroke="${i % 6 ? '#4C5558' : '#fff'}" stroke-width="2" stroke-linecap="round" transform="rotate(${i * 15})"/>`).join('');
+
+  /* ── Pricing ── */
+  const PACKS = [
+    { id: 'audit', name: 'Speed & Conversion Audit/Fix', price: 700, text: 'Your existing slow page, overhauled.', cta: 'Fix My Page', list: ['Speed overhaul of one live page', 'WhatsApp and InstaPay checkout added', 'Mobile layout and CTA fixes'] },
+    { id: 'single', name: 'Single Campaign Funnel', price: 1500, text: 'A full custom build for one offer.', cta: 'Start This Funnel', hot: true, list: ['Custom bilingual Arabic and English build', 'Shipping and payment logic for your offer', 'Free Vercel or Cloudflare edge hosting', 'Delivered in 24 hours', '100% white-label'] },
+    { id: 'pack', name: 'Agency 3-Funnel Retainer Pack', price: 3800, text: 'Three builds for your client accounts. 700 EGP less than buying singly.', cta: 'Book the Pack', list: ['3 full custom funnels', 'Priority turnaround', 'Full source code included'] }
+  ];
+  $('tiersOut').innerHTML = PACKS.map((p, i) => `<article class="rv spot p-6 sm:p-8 flex flex-col ${p.hot ? 'lg:py-12 order-first lg:order-none' : ''}" style="--d:${i * .08}s;${p.hot ? 'border-color:rgba(16,185,129,.65);background:linear-gradient(180deg,#0E2A20,#0D1512 55%);box-shadow:0 0 90px rgba(16,185,129,.2)' : ''}">
+      <h3 class="text-xl font-extrabold tracking-[-.02em]">${esc(p.name)}</h3><p class="mt-2 text-[#B4BDB9]">${p.text}</p>
+      <p class="mt-6 flex items-baseline gap-2"><b class="num ${p.hot ? 'text-6xl' : 'text-5xl'} tracking-[-.05em]">${p.price.toLocaleString('en-US')}</b><span class="text-lg font-bold">EGP</span></p>
+      <p class="mt-2 text-sm text-mute">${egp(p.price / 2)} to start, ${egp(p.price / 2)} on delivery</p>
+      <ul class="mt-6 mb-8 grid gap-3">${p.list.map(l => `<li class="flex gap-3"><svg class="w-5 h-5 mt-0.5 shrink-0 text-em"><use href="#tick"/></svg><span>${l}</span></li>`).join('')}</ul>
+      <a href="#launch" data-pack="${p.id}" class="btn ${p.hot ? 'btn-em' : 'btn-line'} mt-auto w-full">${p.cta}</a></article>`).join('');
+
+  /* ── FAQ ── */
+  $('faqs').innerHTML = [
+    ['Where is the page hosted, and what does it cost?', 'On Vercel or Cloudflare edge hosting, set up free with every campaign funnel. There is no monthly fee to Saffra. If you already have hosting, we can deploy there instead.'],
+    ['Can I use my own or my client’s domain?', 'Yes. We send you the DNS records to add, and the page goes live on that domain with HTTPS. No domain yet? You can launch on a free subdomain and switch later.'],
+    ['What if I want changes after delivery?', 'Two rounds of edits are included in every package: copy, images, prices, shipping rates and layout tweaks. A new offer or a new page counts as a new build.'],
+    ['How do I pay?', 'A 50% deposit by InstaPay or Telda starts the build. You pay the other 50% on delivery, once you have opened the finished page and tested it yourself.']
+  ].map(([q, a], i) => `<div class="border-b border-line ${i ? '' : 'open'}"><h3><button type="button" id="q${i}" aria-expanded="${!i}" aria-controls="a${i}" class="w-full flex items-center justify-between gap-6 text-left py-6 text-lg sm:text-xl font-bold">${q}<svg viewBox="0 0 20 20" class="plus w-5 h-5 shrink-0 text-em" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></button></h3><div class="acc" id="a${i}" role="region" aria-labelledby="q${i}"><div><p class="pb-7 pr-8 text-[#B4BDB9] leading-relaxed">${a}</p></div></div></div>`).join('');
+  $('faqs').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const row = b.closest('div'), open = !row.classList.contains('open');
+    for (const r of $('faqs').children) { r.classList.toggle('open', r === row && open); r.querySelector('button').setAttribute('aria-expanded', r === row && open); }
+  };
+
+  /* ── Brief composer ── */
+  $('pack').innerHTML = PACKS.map(p => `<option value="${p.id}" ${p.hot ? 'selected' : ''}>${esc(p.name)}, ${egp(p.price)}</option>`).join('');
+  const message = () => {
+    const p = PACKS.find(p => p.id === $('pack').value), l = $('link').value.trim();
+    return `Hi Saffra, I'd like the ${p.name} (${egp(p.price)}). ${l ? 'Here is my campaign: ' + l : 'I will send my campaign link next.'}`;
+  };
+  const drawMsg = () => $('msg').textContent = message();
+  $('link').oninput = $('pack').onchange = drawMsg; drawMsg();
+  $('brief').onsubmit = async e => { e.preventDefault(); toast(await copy(message()) ? 'Message copied. Now open Messenger or Instagram.' : 'Copy was blocked. Select the message text instead.'); };
+  $('tiersOut').addEventListener('click', e => { const a = e.target.closest('[data-pack]'); if (a) { $('pack').value = a.dataset.pack; drawMsg(); } });
+  $('goMsgr').href = CONTACT.messenger ? 'https://m.me/' + CONTACT.messenger : 'https://www.messenger.com/';
+  $('goIg').href = CONTACT.instagram ? 'https://ig.me/m/' + CONTACT.instagram : 'https://www.instagram.com/direct/inbox/';
+  for (const id of ['goMsgr', 'goIg']) $(id).onclick = () => { copy(message()).then(ok => toast(ok ? 'Message copied. Paste it into our chat.' : 'Copy was blocked. Select the message text instead.')); };
+  $('year').textContent = new Date().getFullYear();
+
+  /* ── Scroll choreography ── */
+  const seen = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); seen.unobserve(e.target);
+    if (e.target.id === 'bench') race();
+  }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.rv, .rail').forEach(el => seen.observe(el));
+}
+</script>
+</body>
+</html>
